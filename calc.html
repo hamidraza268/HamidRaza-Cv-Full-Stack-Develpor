@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Neon Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #090514 100%);
+            overflow: hidden;
+        }
+
+        /* Ambient Glow Background Effects */
+        .bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #06b6d4, #3b82f6);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            top: 20%;
+            left: 30%;
+            z-index: 1;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            bottom: 20%;
+            right: 30%;
+            z-index: 1;
+        }
+
+        /* Main Calculator Container with Glassmorphism */
+        .calculator {
+            position: relative;
+            z-index: 10;
+            width: 360px;
+            padding: 25px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                        0 0 40px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Display Screen */
+        .display {
+            width: 100%;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: right;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .display .history {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            min-height: 20px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .display .input {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* Buttons Grid */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 1.25rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Special Function Keys (Clear, Backspace) */
+        button.function {
+            color: #f43f5e;
+            background: rgba(244, 63, 94, 0.06);
+            border: 1px solid rgba(244, 63, 94, 0.15);
+        }
+        button.function:hover {
+            background: #f43f5e;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+
+        /* Operator Keys (+, -, *, /) */
+        button.operator {
+            color: #06b6d4;
+            background: rgba(6, 182, 212, 0.06);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+        button.operator:hover {
+            background: #06b6d4;
+            color: #111827;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            font-weight: 600;
+        }
+
+        /* Equal Button */
+        button.equal {
+            grid-column: span 2;
+            color: #fff;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        button.equal:hover {
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="calculator">
+        <div class="display">
+            <div class="history" id="history"></div>
+            <div class="input" id="output">0</div>
+        </div>
+        <div class="buttons">
+            <button class="function" onclick="clearAll()">C</button>
+            <button class="function" onclick="backspace()">⌫</button>
+            <button class="operator" onclick="appendOperator('%')">%</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
+
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
+
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const outputDisplay = document.getElementById('output');
+        const historyDisplay = document.getElementById('history');
+        let currentInput = '0';
+        let previousInput = '';
+        let isCalculated = false;
+
+        function updateDisplay() {
+            outputDisplay.innerText = currentInput;
+            historyDisplay.innerText = previousInput;
+        }
+
+        function appendNumber(num) {
+            if (isCalculated) {
+                currentInput = num;
+                isCalculated = false;
+            } else {
+                if (currentInput === '0' && num !== '.') {
+                    currentInput = num;
+                } else {
+                    // Prevent multiple decimal points in one number
+                    if (num === '.' && currentInput.includes('.')) {
+                        const segments = currentInput.split(/[\+\-\*\/%]/);
+                        if (segments[segments.length - 1].includes('.')) return;
+                    }
+                    currentInput += num;
+                }
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (isCalculated) isCalculated = false;
+            
+            const lastChar = currentInput.trim().slice(-1);
+            if (['+', '-', '*', '/', '%'].includes(lastChar)) {
+                currentInput = currentInput.slice(0, -1) + op;
+            } else {
+                currentInput += op;
+            }
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentInput = '0';
+            previousInput = '';
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (isCalculated) {
+                clearAll();
+                return;
+            }
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                // Formatting expression for safe execution
+                let expression = currentInput;
+                previousInput = currentInput + ' =';
+                
+                // Securely evaluate math expression 
+                let result = Function(`"use strict"; return (${expression})`)();
+                
+                // Handle precision issues (e.g., 0.1 + 0.2)
+                if (result % 1 !== 0) {
+                    result = parseFloat(result.toFixed(8));
+                }
+
+                currentInput = String(result);
+                isCalculated = true;
+                updateDisplay();
+            } catch (error) {
+                outputDisplay.innerText = 'Error';
+                currentInput = '0';
+                isCalculated = true;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Inventory System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-gray-800 pb-6">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                    HOSPITAL INVENTORY SYSTEM
+                </h1>
+                <p class="text-gray-400 text-sm mt-1">Real-time medical stock tracking and asset monitoring</p>
+            </div>
+            <button onclick="openModal()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg shadow-lg shadow-cyan-950/50 transition-all active:scale-95 cursor-pointer">
+                + Add New Asset
+            </button>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="bg-[#141b2d] border border-gray-800 p-5 rounded-xl shadow-xl">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total SKUs</p>
+                <h3 id="metric-skus" class="text-2xl font-bold text-white mt-1">0</h3>
+            </div>
+            <div class="bg-[#141b2d] border border-gray-800 p-5 rounded-xl shadow-xl">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Stock Quantity</p>
+                <h3 id="metric-quantity" class="text-2xl font-bold text-cyan-400 mt-1">0</h3>
+            </div>
+            <div class="bg-[#141b2d] border border-gray-800 p-5 rounded-xl shadow-xl">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Low Stock Alerts</p>
+                <h3 id="metric-low" class="text-2xl font-bold text-yellow-500 mt-1">0</h3>
+            </div>
+            <div class="bg-[#141b2d] border border-gray-800 p-5 rounded-xl shadow-xl">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Out of Stock</p>
+                <h3 id="metric-out" class="text-2xl font-bold text-red-500 mt-1">0</h3>
+            </div>
+        </section>
+
+        <section class="bg-[#141b2d] border border-gray-800 p-4 rounded-xl mb-6 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="w-full md:w-96">
+                <input 
+                    type="text" 
+                    id="search-input"
+                    oninput="renderInventory()"
+                    placeholder="Search by asset name or location..." 
+                    class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg px-4 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-all text-sm"
+                />
+            </div>
+
+            <div id="category-filters" class="flex gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
+                </div>
+        </section>
+
+        <main class="bg-[#141b2d] border border-gray-800 rounded-xl overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#1f293d]/50 border-b border-gray-800 text-gray-400 text-xs font-semibold tracking-wider uppercase">
+                            <th class="p-4">Asset Name</th>
+                            <th class="p-4">Category</th>
+                            <th class="p-4 text-center">Qty / Min Required</th>
+                            <th class="p-4">Storage Location</th>
+                            <th class="p-4 text-center">Status</th>
+                            <th class="p-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body" class="divide-y divide-gray-800/60 text-sm">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#141b2d] border border-gray-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+            <h2 id="modal-title" class="text-xl font-bold text-white mb-4">Register New Medical Asset</h2>
+            
+            <form id="inventory-form" onsubmit="saveItem(event)" class="space-y-4">
+                <input type="hidden" id="item-id">
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Asset Name *</label>
+                    <input type="text" id="form-name" required class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-sm focus:outline-none focus:border-cyan-500" placeholder="e.g., Paracetamol, Surgical Gown">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Category</label>
+                        <select id="form-category" class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-sm focus:outline-none focus:border-cyan-500">
+                            <option value="Medication">Medication</option>
+                            <option value="Consumables">Consumables</option>
+                            <option value="PPE">PPE</option>
+                            <option value="Equipment">Equipment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Location</label>
+                        <input type="text" id="form-location" class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-sm focus:outline-none focus:border-cyan-500" placeholder="e.g., Pharmacy A">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Current Quantity</label>
+                        <input type="number" id="form-quantity" min="0" required class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Min Threshold</label>
+                        <input type="number" id="form-min" min="0" required class="w-full bg-[#0b0f19] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-800">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 border border-gray-700 text-gray-400 hover:text-white rounded-lg text-sm cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-lg text-sm cursor-pointer shadow-md">Save Asset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initial Database Mock
+        let inventory = [
+            { id: 1, name: "Paracetamol 500mg", category: "Medication", quantity: 120, minRequired: 50, location: "Pharmacy A" },
+            { id: 2, name: "Surgical Gloves (Size M)", category: "Consumables", quantity: 35, minRequired: 100, location: "Main Store" },
+            { id: 3, name: "N95 Respirator Masks", category: "PPE", quantity: 450, minRequired: 200, location: "ER Storage" },
+            { id: 4, name: "Defibrillator Pads", category: "Equipment", quantity: 8, minRequired: 10, location: "ICU Dept" },
+            { id: 5, name: "Amoxicillin 250mg", category: "Medication", quantity: 0, minRequired: 30, location: "Pharmacy B" }
+        ];
+
+        const categories = ["All", "Medication", "Consumables", "PPE", "Equipment"];
+        let currentCategory = "All";
+
+        // Helper to determine status
+        function getStatus(qty, min) {
+            if (qty === 0) return { text: "Out of Stock", class: "bg-red-500/10 text-red-400 border border-red-500/20" };
+            if (qty < min) return { text: "Low Stock", class: "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20" };
+            return { text: "In Stock", class: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" };
+        }
+
+        // Calculation of Dashboard Analytics Metrics
+        function updateMetrics() {
+            let totalSkus = inventory.length;
+            let totalQty = inventory.reduce((acc, item) => acc + item.quantity, 0);
+            let lowStock = inventory.filter(item => item.quantity > 0 && item.quantity < item.minRequired).length;
+            let outOfStock = inventory.filter(item => item.quantity === 0).length;
+
+            document.getElementById('metric-skus').innerText = totalSkus;
+            document.getElementById('metric-quantity').innerText = totalQty;
+            document.getElementById('metric-low').innerText = lowStock;
+            document.getElementById('metric-out').innerText = outOfStock;
+        }
+
+        // Render Filter Navigation Pills
+        function renderFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-4 py-1.5 rounded-lg text-xs font-medium border transition-all whitespace-nowrap cursor-pointer ${
+                    currentCategory === cat 
+                        ? 'bg-cyan-500/10 border-cyan-500 text-cyan-400 shadow-sm shadow-cyan-500/20' 
+                        : 'bg-[#0b0f19] border-gray-700 text-gray-400 hover:border-gray-600'
+                }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderFilters();
+            renderInventory();
+        }
+
+        // Main Inventory Data Table Builder
+        function renderInventory() {
+            const tableBody = document.getElementById('inventory-table-body');
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+
+            // Apply Filters
+            let filtered = inventory.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchVal) || item.location.toLowerCase().includes(searchVal);
+                const matchesCategory = currentCategory === "All" || item.category === currentCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            if(filtered.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-500">No medical assets matching queries found.</td></tr>`;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map(item => {
+                const status = getStatus(item.quantity, item.minRequired);
+                return `
+                    <tr class="hover:bg-[#1a2336]/40 transition-colors">
+                        <td class="p-4 font-medium text-gray-200">${item.name}</td>
+                        <td class="p-4"><span class="bg-[#0b0f19] px-2.5 py-1 rounded text-xs text-gray-400 border border-gray-800">${item.category}</span></td>
+                        <td class="p-4 text-center"><span class="font-semibold text-white">${item.quantity}</span><span class="text-gray-500 text-xs"> / ${item.minRequired}</span></td>
+                        <td class="p-4 text-gray-400 font-mono text-xs">${item.location || 'N/A'}</td>
+                        <td class="p-4 text-center"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${status.class}">${status.text}</span></td>
+                        <td class="p-4 text-right space-x-1 whitespace-nowrap">
+                            <button onclick="editItem(${item.id})" class="px-2 py-1 bg-[#0b0f19] border border-gray-700 hover:border-cyan-500 rounded text-gray-400 hover:text-cyan-400 transition-all text-xs cursor-pointer">Edit</button>
+                            <button onclick="deleteItem(${item.id})" class="px-2 py-1 bg-[#0b0f19] border border-gray-700 hover:border-red-500 rounded text-gray-400 hover:text-red-400 transition-all text-xs cursor-pointer">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            updateMetrics();
+        }
+
+        // Modal Form Controller Interactions
+        function openModal(id = null) {
+            const modal = document.getElementById('modal');
+            const form = document.getElementById('inventory-form');
+            form.reset();
+            
+            if(id) {
+                document.getElementById('modal-title').innerText = "Modify Asset Profile";
+                const item = inventory.find(i => i.id === id);
+                document.getElementById('item-id').value = item.id;
+                document.getElementById('form-name').value = item.name;
+                document.getElementById('form-category').value = item.category;
+                document.getElementById('form-location').value = item.location;
+                document.getElementById('form-quantity').value = item.quantity;
+                document.getElementById('form-min').value = item.minRequired;
+            } else {
+                document.getElementById('modal-title').innerText = "Register New Medical Asset";
+                document.getElementById('item-id').value = "";
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Form Submit Handler (Create & Update API Mock)
+        function saveItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const name = document.getElementById('form-name').value;
+            const category = document.getElementById('form-category').value;
+            const location = document.getElementById('form-location').value;
+            const quantity = parseInt(document.getElementById('form-quantity').value) || 0;
+            const minRequired = parseInt(document.getElementById('form-min').value) || 0;
+
+            if(id) {
+                // Update Entry
+                inventory = inventory.map(item => item.id == id ? { ...item, name, category, location, quantity, minRequired } : item);
+            } else {
+                // Create New Entry
+                const newItem = { id: Date.now(), name, category, location, quantity, minRequired };
+                inventory.unshift(newItem);
+            }
+
+            closeModal();
+            renderInventory();
+        }
+
+        // Delete Row Operation
+        function deleteItem(id) {
+            if(confirm("Confirm removal of this hospital asset record?")) {
+                inventory = inventory.filter(item => item.id !== id);
+                renderInventory();
+            }
+        }
+
+        // Application Start
+        renderFilters();
+        renderInventory();
+    </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamid Raza | Full-Stack Developer CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js Dependency Script Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-deep: #060b13;
+            --bg-card: rgba(10, 20, 38, 0.55);
+            --neon-blue: #00f2fe;
+            --neon-cyan: #4facfe;
+            --text-bright: #ffffff;
+            --text-dim: #94a3b8;
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --gradient-neon: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --shadow-3d: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-bright);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7rem 1.5rem 3rem 1.5rem;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 242, 254, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(79, 172, 254, 0.05) 0px, transparent 50%);
+        }
+
+        /* High-End Fixed Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(6, 11, 19, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glow);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-container {
+            width: 100%;
+            max-width: 1150px;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            text-decoration: none;
+            color: var(--text-bright);
+        }
+
+        .navbar-brand span {
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .navbar-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .navbar-link:hover, .navbar-link.active {
+            color: var(--neon-blue);
+            background: rgba(0, 242, 254, 0.05);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .cv-wrapper {
+            width: 100%;
+            max-width: 1150px;
+            perspective: 1000px;
+        }
+
+        .cv-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow);
+            border-radius: 28px;
+            display: grid;
+            grid-template-columns: 0.9fr 2fr;
+            box-shadow: var(--shadow-3d), 0 0 40px rgba(0, 242, 254, 0.05);
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: rgba(5, 11, 22, 0.85);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border-glow);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        /* Interactive 3D Avatar Image Box with Integrated Background Filter Match */
+        .avatar-3d-box {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        
+
+        .avatar-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+            backface-visibility: hidden;
+            background: #060b13;
+        }
+
+        .avatar-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) contrast(1.1) saturate(1.1) drop-shadow(0px 0px 8px rgba(0, 242, 254, 0.2));
+        }
+
+        .avatar-front::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(6, 11, 19, 0.6));
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        .avatar-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            background: rgba(10, 20, 38, 0.95);
+            border: 2px solid var(--neon-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        .avatar-back i {
+            font-size: 2.2rem;
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-card h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .profile-card .badge {
+            font-size: 0.8rem;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .info-link:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--neon-blue);
+            transform: translateX(5px);
+        }
+
+        .info-link i {
+            color: var(--neon-cyan);
+            width: 20px;
+        }
+
+        .block-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            transition: all 0.3s;
+        }
+
+        .pill:hover {
+            background: var(--bg-deep);
+            border-color: var(--neon-blue);
+            color: var(--text-bright);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Main Workspace Panel */
+        .main-panel {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .panel-section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .panel-section-title i {
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bio-para {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Interactive Link Cards Grid */
+        .cards-3d-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .project-anchor {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-3d {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.8rem;
+            position: relative;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .project-anchor:hover .card-3d, .project-anchor:hover .certification-card {
+            transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+            background: rgba(0, 242, 254, 0.03);
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-3d h3, .certification-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-bright);
+            transition: color 0.3s;
+        }
+
+        .project-anchor:hover h3 {
+            color: var(--neon-blue);
+        }
+
+        .link-icon {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            transition: all 0.3s;
+        }
+
+        .project-anchor:hover .link-icon {
+            color: var(--neon-blue);
+            transform: translate(2px, -2px);
+        }
+
+        .card-3d p, .certification-card p {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .card-tags {
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        /* Certification Layout Structuring */
+        .certification-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.8rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cert-info-side {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-institution {
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-meta {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cert-meta span i {
+            color: var(--neon-cyan);
+            margin-right: 4px;
+        }
+
+        /* Clean Frame Box for Certificate Preview */
+        .cert-media-side {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .cert-media-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            filter: contrast(1.05) brightness(0.98);
+        }
+
+        .cert-media-side::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 242, 254, 0.08) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .project-anchor:hover .cert-media-side {
+            border-color: var(--neon-blue);
+            transform: scale(1.02);
+        }
+
+        /* Experience Vertical Timeline Track */
+        .track {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            border-left: 2px dashed rgba(0, 242, 254, 0.2);
+            padding-left: 1.8rem;
+            margin-left: 0.5rem;
+        }
+
+        .track-node {
+            position: relative;
+        }
+
+        .track-node::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.8rem - 7px);
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .track-role {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .track-role span {
+            color: var(--neon-cyan);
+        }
+
+        .track-duration {
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            background: rgba(0, 242, 254, 0.05);
+            padding: 0.1rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 242, 254, 0.1);
+        }
+
+        .track-details {
+            list-style: none;
+        }
+
+        .track-details li {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .track-details li::before {
+            content: "◼";
+            font-size: 0.5rem;
+            position: absolute;
+            left: 0;
+            top: 7px;
+            color: var(--neon-blue);
+        }
+
+        /* High-End Production Action Download Button Styling */
+        .pdf-engine-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 2.5rem;
+        }
+
+        .btn-pdf-download {
+            background: var(--gradient-neon);
+            color: #050b16;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-pdf-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .btn-pdf-download:active {
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Layout Rules */
+        @media (max-width: 950px) {
+            body {
+                padding-top: 9rem;
+            }
+            .navbar {
+                height: auto;
+                padding: 1rem 0;
+            }
+            .navbar-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-glow);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .certification-card {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .cert-media-side {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar-menu {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .navbar-link {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+            }
+            .cards-3d-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-panel, .sidebar {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body id="cv-root-view">
+
+    <!-- Interactive Top Glassmorphic Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#cv-root-view" class="navbar-brand">Hamid<span>Raza</span></a>
+            <ul class="navbar-menu">
+                <li><a href="#cv-snapshot-node" class="navbar-link active">About CV</a></li>
+                <li><a href="#objective" class="navbar-link">Objective</a></li>
+                <li><a href="#systems" class="navbar-link">Systems</a></li>
+                <li><a href="#certifications" class="navbar-link">Certifications</a></li>
+                <li><a href="#academic" class="navbar-link">Academic</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="cv-wrapper">
+        <!-- Target Content Container Node captured by html2pdf engine -->
+        <div class="cv-container" id="cv-snapshot-node">
+            
+            <aside class="sidebar">
+                
+                <div class="profile-card">
+                    <div class="avatar-3d-box">
+                        <div class="avatar-front">
+                            <img src="forcvpic.jpeg" alt="Hamid Raza">
+                        </div>
+                        <div class="avatar-back">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                    </div>
+                    <h1>Hamid Raza</h1>
+                    <div class="badge">Full-Stack Developer</div>
+                </div>
+
+                <div>
+                    <h4 class="block-title">Connect</h4>
+                    <div class="info-list">
+                        <a href="mailto:hnew31577@gmail.com" class="info-link">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hnew31577@gmail.com</span>
+                        </a>
+                        <a href="https://linkedin.com/in/hamid-raza-110360418" target="_blank" class="info-link">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://github.com/hamidraza268" target="_blank" class="info-link">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub Profile</span>
+                        </a>
+                       
+                        <a href="tel:03704083456" class="info-link">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>03704083456</span>
+                        </a>
+                        <div class="info-link">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Lahore, Punjab</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="block-title">Core Development</h4>
+                    <div class="pill-container">
+                        <span class="pill">HTML & CSS</span>
+                        <span class="pill">Advanced React</span>
+                        <span class="pill">JavaScript (JS)</span>
+                        <span class="pill">UI Design</span>
+                        <span class="pill">3D Animations</span>
+                        <span class="pill">Django Backend</span>
+                        <span class="pill">Database Management</span>
+                        <span class="pill">Web APIs Development</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="block-title">Workspaces</h4>
+                    <div class="pill-container">
+                        <span class="pill">VS Code</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="block-title">Languages</h4>
+                    <div class="pill-container">
+                        <span class="pill">English</span>
+                        <span class="pill">Urdu</span>
+                    </div>
+                </div>
+
+            </aside>
+
+            <main class="main-panel">
+                
+                <section id="objective">
+                    <h2 class="panel-section-title"><i class="fa-solid fa-bolt"></i> Objective</h2>
+                    <p class="bio-para">
+                        Highly motivated, performance-driven Full-Stack Developer with an exceptional academic record and extensive hands-on expertise engineering interactive digital solutions. Specializing in advanced frontend systems, rich 3D UI layouts, and structured Django architectures to deliver highly scalable, production-grade applications.
+                    </p>
+                </section>
+
+                <section id="systems">
+                    <h2 class="panel-section-title"><i class="fa-solid fa-cubes"></i> Feature Software Systems</h2>
+                    <div class="cards-3d-grid">
+                        
+                        <a href="raza.html" target="_blank" class="project-anchor" title="Launch Raza Mart App">
+                            <div class="card-3d">
+                                <div class="card-header-flex">
+                                    <h3>Raza Mart Web</h3>
+                                    <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+                                </div>
+                                <p>A comprehensive, feature-rich online grocery shopping application designed with fully integrated, scalable database logic and optimized management panels.</p>
+                                <div class="card-tags">[ Advanced React // Django // Databases ]</div>
+                            </div>
+                        </a>
+
+                        <a href="elite-sports/index.html" target="_blank" class="project-anchor" title="Launch Elite Sports Portal">
+                            <div class="card-3d">
+                                <div class="card-header-flex">
+                                    <h3>Elite Sports Interface</h3>
+                                    <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+                                </div>
+                                <p>An immersive portal featuring customized, high-end 3D navigation elements and smooth interactive UI micro-animations for sports platforms.</p>
+                                <div class="card-tags">[ UI Design // 3D Animations // JS ]</div>
+                            </div>
+                        </a>
+
+                        <a href="Hospital.html" target="_blank" class="project-anchor" title="Launch Inventory Backend Engine">
+                            <div class="card-3d">
+                                <div class="card-header-flex">
+                                    <h3>Hospital Inventory System</h3>
+                                    <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+                                </div>
+                                <p>An administrative system built to track hardware and medical logistics securely via structured RESTful Web APIs and clean backend views.</p>
+                                <div class="card-tags">[ Django // Web APIs // Architecture ]</div>
+                            </div>
+                        </a>
+
+                        <a href="rrm.html" target="_blank" class="project-anchor" title="Launch Rubik Simulation">
+                            <div class="card-3d">
+                                <div class="card-header-flex">
+                                    <h3>Rubik's Cube Web App</h3>
+                                    <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+                                </div>
+                                <p>A specialized, visually striking web simulation highlighting advanced interactive controls and mathematical states render logic.</p>
+                                <div class="card-tags">[ 3D Animations // Advanced UI ]</div>
+                            </div>
+                        </a>
+
+                        <a href="calc.html" target="_blank" class="project-anchor" title="Launch Calculator App">
+                            <div class="card-3d">
+                                <div class="card-header-flex">
+                                    <h3>Simple High-Design Calculator</h3>
+                                    <i class="fa-solid fa-arrow-up-right-from-square link-icon"></i>
+                                </div>
+                                <p>A mathematical implementation highlighting pixel-perfect glassmorphic elements, modern typography, and immediate processing feedback.</p>
+                                <div class="card-tags">[ HTML & CSS // UI Design ]</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+                <section id="certifications">
+                    <h2 class="panel-section-title"><i class="fa-solid fa-trophy"></i> Professional Certifications</h2>
+                    
+                    <a href="openletter.jpeg" target="_blank" class="project-anchor" title="Open Official High-Res Certificate Document">
+                        <div class="certification-card">
+                            <div class="cert-info-side">
+                                <div class="card-header-flex" style="margin-bottom: 0.2rem;">
+                                    <h3>Full Stack Python Developer (6 Months)</h3>
+                                    <i class="fa-solid fa-file-signature link-icon"></i>
+                                </div>
+                                <div class="cert-institution">PNY Trainings</div>
+                                <div class="cert-meta">
+                                    <span><i class="fa-solid fa-calendar-days"></i> Nov 15, 2025 – Apr 16, 2026</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Arfa Software Technology Park, Lahore</span>
+                                </div>
+                                <p>Exhibited excellent conduct, dedication, and academic sincerity. Successfully verified as a Bonafide student with explicit official institutional recommendation to pursue industrial backend and full-stack internship setups.</p>
+                                <div class="card-tags">[ Ref No: 514572 // Core Python Backend ]</div>
+                            </div>
+                            
+                            <div class="cert-media-side">
+                                <img src="openletter.jpeg" alt="PNY Trainings Official Bonafide Certificate Document Letter for Hamid Raza">
+                            </div>
+                        </div>
+                    </a>
+                </section>
+
+                <section id="academic">
+                    <h2 class="panel-section-title"><i class="fa-solid fa-graduation-cap"></i> Academic Education</h2>
+                    <div class="track">
+                        
+                        <div class="track-node">
+                            <div class="track-header">
+                                <div class="track-role">Intermediate College Education <span>@ Forman Christian College</span></div>
+                                <div class="track-duration">In Progress</div>
+                            </div>
+                            <ul class="track-details">
+                                <li>Starting college academic studies at FC College, Lahore.</li>
+                                <li>Deepening foundations in scientific and analytical disciplines alongside concurrent stack training.</li>
+                            </ul>
+                        </div>
+
+                        <div class="track-node">
+                            <div class="track-header">
+                                <div class="track-role">Matriculation Secondary Education</div>
+                                <div class="track-duration">Completed</div>
+                            </div>
+                            <ul class="track-details">
+                                <li>Graduated with an outstanding academic achievement score of <strong>93% marks</strong>.</li>
+                                <li>Demonstrated top-tier dedication across core scientific theories and mathematical principles.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Production Action Interface Area for PDF Conversion Trigger -->
+    <div class="pdf-engine-container">
+        <button class="btn-pdf-download" id="generate-pdf-btn">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Download CV as PDF</span>
+        </button>
+    </div>
+
+    <!-- Operational System Control Core Engine Logic Script Block -->
+    <script>
+        // --- 1. Top Navbar Active Link Scroll-Spy Routing Module ---
+        const links = document.querySelectorAll('.navbar-link');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // --- 2. Advanced html2pdf Layout Compilation Core Engine ---
+        document.getElementById('generate-pdf-btn').addEventListener('click', () => {
+            const targetElement = document.getElementById('cv-snapshot-node');
+            
+            // High-resolution rendering configurations
+            const engineOptions = {
+                margin: [8, 8, 8, 8],
+                filename: 'Hamid-Raza-FullStack-CV.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2, 
+                    useCORS: true, 
+                    backgroundColor: '#060b13',
+                    letterRendering: true
+                },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Temporarily suppress structural shadow grids and borders for a pixel-perfect print stream
+            targetElement.style.boxShadow = 'none';
+            targetElement.style.borderRadius = '0px';
+            targetElement.style.border = 'none';
+
+            // Fire structural compiler process
+            html2pdf().set(engineOptions).from(targetElement).save().then(() => {
+                // Instantly re-inject high-end digital interactive styles back to live web browser view
+                targetElement.style.boxShadow = '';
+                targetElement.style.borderRadius = '28px';
+                targetElement.style.border = '1px solid var(--border-glow)';
+            }).catch(err => {
+                console.error("PDF Compilation error encountered: ", err);
+                // Fail-safe layout restoration check
+                targetElement.style.boxShadow = '';
+                targetElement.style.borderRadius = '28px';
+                targetElement.style.border = '1px solid var(--border-glow)';
+            });
+        });
+    </script>
+</body>
+</html>
+
+
